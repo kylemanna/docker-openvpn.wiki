@@ -31,3 +31,18 @@ wget -O - 192.168.254.1:8080
 
 Mobile phone with IP Webcam connected to VPN on a VPS, accessible through the VPS without doing any port forwarding on my home network!
 ![example](https://user-images.githubusercontent.com/15892014/72609319-dbf39100-3924-11ea-90ee-1b34405929f3.png)
+
+# Persistent setup
+Not sure how to do this yet, I've tried dockerfile
+```
+FROM kylemanna/openvpn
+
+RUN iptables -A PREROUTING -t nat -i eth0 -p tcp --dport 80 -j DNAT --to 192.168.254.1:8080 && \
+    iptables -A FORWARD -p tcp -d 192.168.254.1 --dport 8080 -j ACCEPT
+```
+but that resulted in 
+```
+getsockopt failed strangely: Operation not permitted
+ERROR: Service 'openvpn' failed to build: The command '/bin/sh -c iptables -A PREROUTING -t nat -i eth0 -p tcp --dport 80 -j DNAT --to 192.168.254.1:8080 &&     iptables -A FORWARD -p tcp -d 192.168.254.1 --dport 8080 -j ACCEPT' returned a non-zero code: 1
+```
+

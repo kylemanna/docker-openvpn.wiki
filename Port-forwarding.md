@@ -16,7 +16,7 @@ Add a port mapping to your docker command or compose file:
       - '127.0.0.1:8080:8080'
 ```
 then `docker-compose up -d openvpn`
-```
+
 Port forward using IP tables (in the container):
 ```
 iptables -A PREROUTING -t nat -i eth0 -p tcp --dport 8080 -j DNAT --to 192.168.254.1:8080

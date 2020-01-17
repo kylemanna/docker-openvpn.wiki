@@ -1,6 +1,6 @@
 Let's say you have a VPN server and a webserver. The webserver is connected to the VPN server. You want to be able to access the webserver from the VPN server.
 
-The first step is to give the client a static IP. You can read about that [here](https://github.com/kylemanna/docker-openvpn/blob/master/docs/static-ips.md). I entered `ifconfig-push 192.168.254.1 192.168.254.2`. For a second server, you could enter `ifconfig-push 192.168.254.3 192.168.254.4`.
+The first step is to give the client a static IP. You can read about that [here](https://github.com/kylemanna/docker-openvpn/blob/master/docs/static-ips.md). I entered `ifconfig-push 192.168.254.1 192.168.254.2`. For a second server, you could enter `ifconfig-push 192.168.254.3 192.168.254.4` and so on.
 
 Test that your webserver is working inside the container (without any ports being forwarded):
 ```

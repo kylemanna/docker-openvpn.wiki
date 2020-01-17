@@ -33,16 +33,19 @@ Mobile phone with IP Webcam connected to VPN on a VPS, accessible through the VP
 ![example](https://user-images.githubusercontent.com/15892014/72609319-dbf39100-3924-11ea-90ee-1b34405929f3.png)
 
 # Persistent setup
-Not sure how to do this yet, I've tried dockerfile
-```
-FROM kylemanna/openvpn
+Not sure how to do this yet, I've tried making a dockerfile but that didn't work.
 
-RUN iptables -A PREROUTING -t nat -i eth0 -p tcp --dport 80 -j DNAT --to 192.168.254.1:8080 && \
-    iptables -A FORWARD -p tcp -d 192.168.254.1 --dport 8080 -j ACCEPT
+For now manually run the script `forward.sh`:
+```sh
+set -x
+
+iptables -A PREROUTING -t nat -i eth0 -p tcp --dport 8080 -j DNAT --to 192.168.254.1:8080
+iptables -A FORWARD -p tcp -d 192.168.254.1 --dport 8080 -j ACCEPT
+# more ports below..
 ```
-but that resulted in 
-```
-getsockopt failed strangely: Operation not permitted
-ERROR: Service 'openvpn' failed to build: The command '/bin/sh -c iptables -A PREROUTING -t nat -i eth0 -p tcp --dport 80 -j DNAT --to 192.168.254.1:8080 &&     iptables -A FORWARD -p tcp -d 192.168.254.1 --dport 8080 -j ACCEPT' returned a non-zero code: 1
+```sh
+docker exec -i openvpn /bin/sh < ./openvpn/forward.sh
+# or
+docker-compose exec -T openvpn /bin/sh < ./openvpn/forward.sh
 ```
 

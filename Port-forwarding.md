@@ -26,7 +26,7 @@ This routes everything on eth0 port 8080 to 192.168.254.1:8080. I don't understa
 
 Now exit the container and test from outside:
 ```
-wget -O - 192.168.254.1:8080
+wget -O - localhost:8080
 ```
 
 Mobile phone with IP Webcam connected to VPN on a VPS, accessible through the VPS without doing any port forwarding on my home network!

@@ -13,7 +13,7 @@ Add a port mapping to your docker command or compose file:
 ```yaml
     ports: 
       - '1194:1194/udp'
-      - '127.0.0.1:8080:8080'
+      - '8080:8080'
 ```
 then `docker-compose up -d openvpn`
 
